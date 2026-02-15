@@ -1,0 +1,331 @@
+/* Stranger Things Font - Benguiat Style */
+@import url('https://fonts.cdnfonts.com/css/itc-benguiat-std');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: 'Bebas Neue', sans-serif;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Three.js Canvas */
+#three-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* UI Overlay */
+.ui-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px;
+}
+
+/* Stranger Things Title */
+.title-container {
+  text-align: center;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+.main-title {
+  font-family: 'ITC Benguiat Std', 'Times New Roman', serif;
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  font-weight: bold;
+  color: #d40000;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 0.85;
+  text-shadow: 
+    0 0 5px #ff0000,
+    0 0 10px #ff0000,
+    0 0 20px #ff0000,
+    0 0 40px #cc0000,
+    0 0 80px #990000,
+    2px 2px 0 #440000,
+    -2px -2px 0 #440000,
+    2px -2px 0 #440000,
+    -2px 2px 0 #440000;
+  animation: titleFlicker 4s infinite;
+  margin-bottom: 10px;
+  -webkit-text-stroke: 1px #ff3333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title-line {
+  display: block;
+}
+
+.title-line:first-child {
+  font-size: 1em;
+  letter-spacing: 0.15em;
+}
+
+.title-line:last-child {
+  font-size: 1.1em;
+  letter-spacing: 0.25em;
+  margin-top: -0.1em;
+}
+
+.subtitle {
+  font-size: clamp(1rem, 3vw, 1.8rem);
+  color: #fff;
+  letter-spacing: 0.5em;
+  opacity: 0.7;
+  text-transform: uppercase;
+}
+
+/* Upside Down Title */
+.upside-title {
+  color: #0088ff;
+  text-shadow: 
+    0 0 5px #00aaff,
+    0 0 10px #0088ff,
+    0 0 20px #0066ff,
+    0 0 40px #0044aa,
+    0 0 80px #002266,
+    2px 2px 0 #001133,
+    -2px -2px 0 #001133,
+    2px -2px 0 #001133,
+    -2px 2px 0 #001133;
+  -webkit-text-stroke: 1px #44aaff;
+}
+
+.upside-subtitle {
+  color: #4a90d9;
+  opacity: 0.5;
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+  text-align: center;
+  color: #fff;
+  opacity: 0.6;
+  animation: bounce 2s infinite;
+}
+
+.scroll-indicator span {
+  display: block;
+  font-size: 1.2rem;
+  letter-spacing: 0.3em;
+  margin-bottom: 15px;
+}
+
+.scroll-arrow {
+  width: 30px;
+  height: 30px;
+  border-right: 3px solid #e11d1d;
+  border-bottom: 3px solid #e11d1d;
+  transform: rotate(45deg);
+  margin: 0 auto;
+  animation: arrowPulse 1.5s infinite;
+}
+
+.scroll-arrow.up {
+  transform: rotate(-135deg);
+  border-color: #1a5fb4;
+}
+
+/* Progress Indicator */
+.progress-indicator {
+  position: fixed;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.progress-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.progress-dot.active {
+  background: #e11d1d;
+  border-color: #e11d1d;
+  box-shadow: 0 0 15px #e11d1d;
+}
+
+.progress-dot.upside {
+  background: #1a5fb4;
+  border-color: #1a5fb4;
+  box-shadow: 0 0 15px #1a5fb4;
+}
+
+/* Flicker Animation */
+@keyframes titleFlicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% {
+    text-shadow: 
+      0 0 5px #ff0000,
+      0 0 10px #ff0000,
+      0 0 20px #ff0000,
+      0 0 40px #cc0000,
+      0 0 80px #990000,
+      2px 2px 0 #440000,
+      -2px -2px 0 #440000,
+      2px -2px 0 #440000,
+      -2px 2px 0 #440000;
+    opacity: 1;
+  }
+  19%, 21%, 54%, 56% {
+    text-shadow: 
+      0 0 2px #ff0000,
+      0 0 5px #990000,
+      2px 2px 0 #330000,
+      -2px -2px 0 #330000,
+      2px -2px 0 #330000,
+      -2px 2px 0 #330000;
+    opacity: 0.85;
+  }
+  20%, 55% {
+    text-shadow: 
+      2px 2px 0 #220000,
+      -2px -2px 0 #220000;
+    opacity: 0.7;
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-20px);
+  }
+  60% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes arrowPulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Vignette Effect */
+.vignette {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+/* Loading Screen */
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: opacity 1s ease;
+}
+
+.loading-screen.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-text {
+  color: #e11d1d;
+  font-size: 2rem;
+  letter-spacing: 0.5em;
+  animation: flicker 2s infinite alternate;
+}
+
+.loading-bar {
+  width: 200px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  margin-top: 30px;
+  overflow: hidden;
+}
+
+.loading-progress {
+  height: 100%;
+  background: #e11d1d;
+  width: 0%;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 10px #e11d1d;
+}
+
+/* Zone Label */
+.zone-label {
+  position: fixed;
+  left: 30px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+  transform-origin: left center;
+  z-index: 20;
+  font-size: 0.9rem;
+  letter-spacing: 0.5em;
+  color: rgba(255, 255, 255, 0.4);
+  transition: color 0.5s ease;
+}
+
+.zone-label.upside {
+  color: rgba(26, 95, 180, 0.6);
+}
+
+/* Instructions */
+.instructions {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
